@@ -1,0 +1,18 @@
+# UnlimitedBD MikroTik MCP
+
+> Expose read-only RouterOS REST resource and interface health summaries through local MCP tools.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [MCP server](server.py)
+- [Core](core.py)
+- [Fixture](example-fixture.json)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: Operator supplies one trusted RouterOS HTTPS root origin and least-privilege REST credentials through ROUTEROS_USER and ROUTEROS_PASSWORD environment variables, or a synthetic fixture.
+Outputs: RouterOS version, CPU load, memory capacity, and counts of running/disabled interfaces. No names, IPs, MACs or raw API responses.
+Limits: RouterOS 7 REST endpoints only. No device writes, arbitrary REST routes, shell, scans or credential discovery. Requires valid HTTPS certificate and an independently configured read-only RouterOS account. Transport uses idle timeout and bounded response, not a hardened network sandbox. Verified against synthetic REST responses; real router authentication is deployment-specific.

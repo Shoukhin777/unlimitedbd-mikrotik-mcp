@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-mikrotik-mcp",
+  "title": "UnlimitedBD MikroTik MCP",
+  "summary": "Expose read-only RouterOS REST resource and interface health summaries through local MCP tools.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py --fixture example-fixture.json",
+    "inputs": "Operator supplies one trusted RouterOS HTTPS root origin and least-privilege REST credentials through ROUTEROS_USER and ROUTEROS_PASSWORD environment variables, or a synthetic fixture.",
+    "outputs": "RouterOS version, CPU load, memory capacity, and counts of running/disabled interfaces. No names, IPs, MACs or raw API responses.",
+    "limitations": "RouterOS 7 REST endpoints only. No device writes, arbitrary REST routes, shell, scans or credential discovery. Requires valid HTTPS certificate and an independently configured read-only RouterOS account. Transport uses idle timeout and bounded response, not a hardened network sandbox. Verified against synthetic REST responses; real router authentication is deployment-specific.",
+    "tools": [
+      {
+        "name": "read_router_resources",
+        "description": "Read CPU load, memory totals and RouterOS version."
+      },
+      {
+        "name": "summarize_interfaces",
+        "description": "Count running and disabled interfaces."
+      }
+    ]
+  },
+  "source_files": [
+    "core.py",
+    "server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "mikrotik",
+    "routeros",
+    "network-monitoring",
+    "rest-api",
+    "netops",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#Mikrotik",
+    "#Routeros",
+    "#NetworkMonitoring",
+    "#RestApi",
+    "#Netops",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Expose read-only RouterOS REST resource and interface health summaries through local MCP tools. Inputs: Operator supplies one trusted RouterOS HTTPS root origin and least-privilege REST credentials through ROUTEROS_USER and ROUTEROS_PASSWORD environment variables, or a synthetic fixture. Outputs: RouterOS version, CPU load, memory capacity, and counts of running/disabled interfaces. No names, IPs, MACs or raw API responses. Limits: RouterOS 7 REST endpoints only. No device writes, arbitrary REST routes, shell, scans or credential discovery. Requires valid HTTPS certificate and an independently configured read-only RouterOS account. Transport uses idle timeout and bounded response, not a hardened network sandbox. Verified against synthetic REST responses; real router authentication is deployment-specific.",
+  "bundled_original_sources": [],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}

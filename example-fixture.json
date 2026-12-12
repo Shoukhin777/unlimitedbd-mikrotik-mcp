@@ -1,0 +1,21 @@
+{
+  "/rest/system/resource": {
+    "version": "7.demo",
+    "cpu-load": "12",
+    "total-memory": "1024",
+    "free-memory": "512",
+    "serial-number": "synthetic-omitted"
+  },
+  "/rest/interface": [
+    {
+      "name": "demo",
+      "running": "true",
+      "disabled": "false"
+    },
+    {
+      "name": "demo2",
+      "running": "false",
+      "disabled": "true"
+    }
+  ]
+}
